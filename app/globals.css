@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/*
+  Design tokens for the AI Japanese Story Reader.
+  Palette: white background, blue accent, warm neutral text.
+  Kept intentionally small — this app has one page and a handful of
+  interactive surfaces, so we don't need a sprawling token system.
+*/
+:root {
+  --background: #ffffff;
+  --foreground: #16181d;
+  --muted: #f4f6fb;
+  --muted-foreground: #64748b;
+  --border: #e6e9f0;
+
+  --accent: #2f5fff;       /* primary blue */
+  --accent-hover: #2249e0;
+  --accent-soft: #eef2ff;  /* light blue for chips / hover states */
+
+  --success: #16a34a;
+  --danger: #e11d48;
+
+  --radius: 0.9rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  --radius-sm: calc(var(--radius) - 0.4rem);
+  --radius-md: calc(var(--radius) - 0.2rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.4rem);
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Japanese story text gets its own readable font stack + generous line height.
+   Relies on the reader's OS-installed Japanese fonts (present on virtually
+   every modern OS/browser) rather than fetching a webfont, keeping the app
+   lightweight and avoiding an extra network dependency. */
+.jp-text {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic",
+    "Noto Sans JP", "Meiryo", sans-serif;
+  line-height: 2.1;
+  letter-spacing: 0.01em;
+}
+
+/* Subtle fade/slide used for story reveal and popups instead of a heavy animation library */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.25s ease-out;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 1.4s ease-in-out infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .animate-pulse-soft {
+    animation: none;
+  }
+}
